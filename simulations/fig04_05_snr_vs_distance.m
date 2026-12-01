@@ -32,8 +32,9 @@ monte_carlo_iter = 1000; % Number of Monte Carlo realizations
 % Noise Parameters
 noisePower_dBm = -95;
 
-% Distance range: from 15 m to 35x the far-field distance
-distances = linspace(15, 35*far_field_distance, 20);
+% Distance range: from 15 m to 5x the far-field distance (as in Fig. 4 of the paper);
+% the radiation patterns of Fig. 5 are taken at the last distance (5 d_FF)
+distances = linspace(15, 5*far_field_distance, 20);
 
 fprintf('Far-field distance: %.1f m\n', far_field_distance);
 fprintf('Near-field distance: %.1f m\n', near_field_distance);

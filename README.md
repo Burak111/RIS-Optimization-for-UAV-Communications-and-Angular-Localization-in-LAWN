@@ -10,6 +10,10 @@ MATLAB code for the simulation results of
 > Low-Altitude Wireless Networks,"** arXiv:2606.07026, 2026.
 > [[arXiv]](https://arxiv.org/abs/2606.07026)
 
+<p align="center">
+  <img src="docs/uav_tracking.gif" alt="Stripe-based RIS tracking of a UAV: 3D trajectory, RIS configuration and received SNR" width="100%">
+</p>
+
 ## Overview
 
 In the far field, the optimal phase profile of a reconfigurable intelligent surface (RIS) is a linear
@@ -28,6 +32,13 @@ around the best coarse point. For a constant bit-flip rate, the number of power 
 as $\mathcal{O}(\sqrt{N})$, compared with $\mathcal{O}(N)$ for element-wise iterative search. Each
 group update changes many elements at once, so the method also stays robust at low SNR.
 
+<p align="center">
+  <img src="docs/stripe_search.gif" alt="Coarse and fine stages of the stripe-based search over the phase gradients" width="100%">
+</p>
+<p align="center"><sub>The two-stage search for a static UAV (<code>examples/animate_stripe_search.m</code>).
+White dots are coarse probes and red dots are fine probes. The background is the noiseless SNR
+over (Δ<sub>x</sub>, Δ<sub>y</sub>). The second bright peak is the mirror lobe caused by 1-bit quantization.</sub></p>
+
 For a moving UAV, the same parameterization becomes a tracker. The algorithm searches a small window
 around the previous gradients, either directly (*Simple*), around a Kalman-filter prediction
 (*Kalman Aided*), or with extremum seeking control (*ESC Aided*). Because the tracked gradients
@@ -43,6 +54,8 @@ src/                            Core simulation model
   RX.m                          UAV receiver (noise power, trajectories incl. SE(3) helix)
 examples/
   quick_start.m                 Single-scenario demo (runs in seconds)
+  animate_stripe_search.m       Creates docs/stripe_search.gif
+  animate_uav_tracking.m        Creates docs/uav_tracking.gif
 simulations/                    Scripts that reproduce the figures of the paper
   fig03_ris_phase_configuration.m
   fig04_05_snr_vs_distance.m
@@ -112,6 +125,25 @@ frequencies of (35, 28) Hz, a 7-sample averaging window, and a gain of 0.4.
 
 Since the simulations are Monte Carlo based, the curves vary slightly from run to run.
 Fix the seed with `rng(...)` for repeatable output.
+
+## Results
+
+Selected figures from the paper (created by the scripts in `simulations/`).
+
+**Average SNR versus UAV-RIS distance (Fig. 4).** The stripe-based search stays within a fraction of
+a dB of the best 1-bit configuration. The element-wise iterative searches lose more as the received
+power per element falls below the noise floor.
+
+<p align="center"><img src="docs/snr_vs_distance.png" alt="SNR versus distance" width="80%"></p>
+
+**Radiation patterns (Fig. 5)** of the configurations found by each method, with the UAV at 5·d<sub>FF</sub>.
+The red arrow marks the UAV direction.
+
+<p align="center"><img src="docs/radiation_patterns.png" alt="Radiation patterns" width="90%"></p>
+
+**SNR along the UAV trajectory (Fig. 9)** for the three trackers.
+
+<p align="center"><img src="docs/tracking_snr.png" alt="SNR during UAV tracking" width="80%"></p>
 
 ## Citation
 
