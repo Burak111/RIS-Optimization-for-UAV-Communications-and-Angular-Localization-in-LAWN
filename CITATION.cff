@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Stripe-based RIS optimization for UAV communications and sensing (code)"
+authors:
+  - family-names: "Çelebi"
+    given-names: "Burak Ahmet"
+  - family-names: "Kayraklık"
+    given-names: "Sefa"
+  - family-names: "Salan"
+    given-names: "Onur"
+  - family-names: "Hökelek"
+    given-names: "İbrahim"
+  - family-names: "Pusane"
+    given-names: "Ali Emre"
+  - family-names: "Görçin"
+    given-names: "Ali"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A Novel Stripe-based RIS Optimization for UAV Communications and Sensing in Low-Altitude Wireless Networks"
+  authors:
+    - family-names: "Çelebi"
+      given-names: "Burak Ahmet"
+    - family-names: "Kayraklık"
+      given-names: "Sefa"
+    - family-names: "Salan"
+      given-names: "Onur"
+    - family-names: "Hökelek"
+      given-names: "İbrahim"
+    - family-names: "Pusane"
+      given-names: "Ali Emre"
+    - family-names: "Görçin"
+      given-names: "Ali"
+  journal: "arXiv preprint"
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2606.07026"
+  url: "https://arxiv.org/abs/2606.07026"
